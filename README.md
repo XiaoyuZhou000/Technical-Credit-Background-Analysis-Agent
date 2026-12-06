@@ -1,4 +1,18 @@
-# Technical Credit Background Agent — Sprint 1 progress presentation
+# Technical Credit presentation decks
+
+## Final delivery deck
+
+The 18-slide final presentation is [final-slides.md](final-slides.md). It develops [the initial outline](final-presentation-outline.md), uses [the architecture graphic](final-architecture.svg), and embeds speaker notes for the two planned real-detector demos and each component deep dive. The earlier Sprint 1 deck remains in `slides.md`.
+
+```powershell
+npm run dev
+npm run build
+npm run export
+```
+
+The default commands use `final-slides.md`; the `:final` variants remain equivalent aliases. Export writes `final-presentation.pdf`. Rehearse the demos with disposable Java examples, a valid credential, and the real detector enabled. The exact model findings can vary, so have a recording of the same real-detector flow ready.
+
+## Sprint 1 deck
 
 The Slidev source is `slides.md`. Full English narration is in `speaker-script.md`; the same text is embedded as Slidev presenter notes. `sprint1-progress.pdf` is the Canvas submission copy.
 
@@ -8,16 +22,16 @@ Use Node.js 20.19+ or 22.12+ and install dependencies once:
 
 ```powershell
 npm install
-npm run dev
+npm run dev:sprint1
 ```
 
-On Windows x64, the project includes the matching `oxc-parser` native package because npm 10 may omit that optional dependency. `npm install` restores it automatically when needed. If an earlier install left `node_modules` incomplete, run `npm run repair:windows` and then `npm run dev`.
+On Windows x64, the project includes the matching `oxc-parser` native package because npm 10 may omit that optional dependency. `npm install` restores it automatically when needed. If an earlier install left `node_modules` incomplete, run `npm run repair:windows` and then `npm run dev:sprint1`.
 
 For a new PDF after editing:
 
 ```powershell
-npm run build
-npm run export
+npm run build:sprint1
+npm run export:sprint1
 ```
 
 In Slidev, press `P` for presenter mode. The presentation is designed for roughly 9–11 minutes of narration, with additional time for a live Extension Development Host demonstration if available.

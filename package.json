@@ -4,9 +4,15 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "slidev --open",
-    "build": "slidev build --base ./",
-    "export": "slidev export --per-slide --output sprint1-progress.pdf",
+    "dev": "slidev final-slides.md --open",
+    "build": "slidev build final-slides.md --base ./ --out dist-final",
+    "export": "slidev export final-slides.md --per-slide --output final-presentation.pdf",
+    "dev:final": "slidev final-slides.md --open",
+    "build:final": "slidev build final-slides.md --base ./ --out dist-final",
+    "export:final": "slidev export final-slides.md --per-slide --output final-presentation.pdf",
+    "dev:sprint1": "slidev slides.md --open",
+    "build:sprint1": "slidev build slides.md --base ./",
+    "export:sprint1": "slidev export slides.md --per-slide --output sprint1-progress.pdf",
     "postinstall": "node scripts/restore-windows-binding.cjs",
     "repair:windows": "node scripts/restore-windows-binding.cjs"
   },

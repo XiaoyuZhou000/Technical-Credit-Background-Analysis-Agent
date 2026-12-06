@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Technical Credit Background Agent architecture</title>
+  <desc id="desc">The main path runs from Java events and a workspace import map to a scheduler, then a cache lookup, an opt-in live gate and real detector, and finally the latest matching suggestions and review. Cache hits bypass paid analysis. An imported-file change rechecks open importers.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #193746; }
+      .title { font-size: 45px; font-weight: 700; }
+      .subtitle { font-size: 22px; fill: #506a75; }
+      .stage { font-size: 21px; font-weight: 700; letter-spacing: 1.5px; }
+      .observe { fill: #1c6e8a; }
+      .decide { fill: #0b7c80; }
+      .reuse { fill: #167e6f; }
+      .analyze { fill: #a96922; }
+      .review { fill: #79559b; }
+      .name { font-size: 25px; font-weight: 700; }
+      .detail { font-size: 19px; fill: #526b75; }
+      .num { fill: #fff; font-size: 19px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+      .badge { font-size: 18px; font-weight: 700; fill: #167e6f; }
+      .callout-title { font-size: 24px; font-weight: 700; }
+      .callout { font-size: 20px; font-weight: 600; }
+      .manual { font-size: 20px; fill: #526b75; }
+      .footer { font-size: 16px; fill: #7b9199; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#1b4355" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1 1 L11 6 L1 11z" fill="#176f7d"/>
+    </marker>
+    <marker id="arrow-hit" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1 1 L11 6 L1 11z" fill="#279d89"/>
+    </marker>
+    <marker id="arrow-small" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L11 6 L1 11z" fill="#598b95"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f7fafb"/>
+  <text x="72" y="88" class="title">How a Java edit becomes a reviewable suggestion</text>
+  <text x="72" y="130" class="subtitle">The main path is one line. Components 1–7 match the technical deep-dive slides.</text>
+
+  <text x="72" y="195" class="stage observe">OBSERVE</text>
+  <text x="369" y="195" class="stage decide">SCHEDULE</text>
+  <text x="666" y="195" class="stage reuse">REUSE</text>
+  <text x="963" y="195" class="stage analyze">ANALYZE</text>
+  <text x="1260" y="195" class="stage review">REVIEW</text>
+
+  <g filter="url(#shadow)">
+    <rect x="72" y="220" width="266" height="340" rx="18" fill="#fff" stroke="#d7e4e8"/>
+    <rect x="369" y="220" width="266" height="340" rx="18" fill="#fff" stroke="#d7e4e8"/>
+    <rect x="666" y="220" width="266" height="340" rx="18" fill="#fff" stroke="#d7e4e8"/>
+    <rect x="963" y="220" width="266" height="340" rx="18" fill="#fff" stroke="#d7e4e8"/>
+    <rect x="1260" y="220" width="268" height="340" rx="18" fill="#fff" stroke="#d7e4e8"/>
+  </g>
+
+  <circle cx="110" cy="275" r="19" fill="#1c6e8a"/><text x="110" y="275" class="num">1</text>
+  <text x="141" y="283" class="name">Event monitor</text>
+  <text x="102" y="324" class="detail">Java file activity</text>
+  <line x1="102" y1="365" x2="308" y2="365" stroke="#dfebee" stroke-width="2"/>
+  <circle cx="110" cy="411" r="19" fill="#1c6e8a"/><text x="110" y="411" class="num">2</text>
+  <text x="141" y="419" class="name">Import map</text>
+  <text x="102" y="459" class="detail">Direct imports</text>
+  <text x="102" y="489" class="detail">Dependency changes</text>
+
+  <circle cx="407" cy="275" r="19" fill="#0b7c80"/><text x="407" y="275" class="num">3</text>
+  <text x="438" y="283" class="name">Scheduler</text>
+  <text x="399" y="324" class="detail">Latest snapshot</text>
+  <line x1="399" y1="365" x2="605" y2="365" stroke="#dfebee" stroke-width="2"/>
+  <text x="399" y="420" class="detail">One active + one pending</text>
+  <text x="399" y="459" class="detail">Quiet time · cooldown</text>
+  <text x="399" y="498" class="detail">Recheck on import edit</text>
+
+  <circle cx="704" cy="275" r="19" fill="#167e6f"/><text x="704" y="275" class="num">4</text>
+  <text x="735" y="283" class="name">Result cache</text>
+  <text x="696" y="324" class="detail">Lookup before any call</text>
+  <line x1="696" y1="365" x2="902" y2="365" stroke="#dfebee" stroke-width="2"/>
+  <text x="696" y="420" class="detail">Target + import content</text>
+  <text x="696" y="459" class="detail">4 results per file</text>
+  <rect x="696" y="484" width="102" height="35" rx="17" fill="#e4f4ef"/>
+  <text x="747" y="508" class="badge" text-anchor="middle">HIT</text>
+  <rect x="812" y="484" width="90" height="35" rx="17" fill="#fff2df"/>
+  <text x="857" y="508" class="badge" text-anchor="middle" style="fill:#a96922">MISS</text>
+
+  <circle cx="1001" cy="275" r="19" fill="#a96922"/><text x="1001" y="275" class="num">5</text>
+  <text x="1032" y="283" class="name">Live gate</text>
+  <text x="993" y="324" class="detail">Opt-in · usage limits</text>
+  <line x1="993" y1="365" x2="1199" y2="365" stroke="#dfebee" stroke-width="2"/>
+  <circle cx="1001" cy="411" r="19" fill="#a96922"/><text x="1001" y="411" class="num">6</text>
+  <text x="1032" y="419" class="name">Real detector</text>
+  <text x="993" y="459" class="detail">Shared TC detection</text>
+  <text x="993" y="489" class="detail">Optional import context</text>
+
+  <circle cx="1298" cy="275" r="19" fill="#79559b"/><text x="1298" y="275" class="num">7</text>
+  <text x="1329" y="283" class="name">Suggestions</text>
+  <text x="1290" y="324" class="detail">Only latest results</text>
+  <line x1="1290" y1="365" x2="1498" y2="365" stroke="#dfebee" stroke-width="2"/>
+  <text x="1290" y="420" class="name" style="font-size:22px">CodeLens → Preview</text>
+  <text x="1290" y="459" class="detail">Engineer chooses</text>
+  <text x="1290" y="489" class="detail">Accept or Dismiss</text>
+
+  <path d="M338 338 H365" fill="none" stroke="#176f7d" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M338 443 H365" fill="none" stroke="#598b95" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-small)"/>
+  <path d="M635 338 H662" fill="none" stroke="#176f7d" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M932 338 H959" fill="none" stroke="#176f7d" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M1229 443 H1256" fill="none" stroke="#176f7d" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <path d="M799 560 V613 H1394 V560" fill="none" stroke="#279d89" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow-hit)"/>
+  <rect x="960" y="591" width="260" height="42" rx="21" fill="#fff" stroke="#98d7c7" stroke-width="2"/>
+  <text x="1090" y="619" class="badge" text-anchor="middle">CACHE HIT · NO PAID CALL</text>
+
+  <rect x="72" y="675" width="1456" height="107" rx="18" fill="#e7f4f2" stroke="#c6e6df"/>
+  <rect x="72" y="675" width="10" height="107" rx="5" fill="#279d89"/>
+  <text x="102" y="710" class="callout-title">When an imported dependency changes</text>
+  <text x="102" y="753" class="callout">Dependency edit</text>
+  <path d="M282 745 H335" fill="none" stroke="#598b95" stroke-width="3" marker-end="url(#arrow-small)"/>
+  <text x="355" y="753" class="callout">Map finds open targets</text>
+  <path d="M602 745 H655" fill="none" stroke="#598b95" stroke-width="3" marker-end="url(#arrow-small)"/>
+  <text x="675" y="753" class="callout">Scheduler rechecks target</text>
+  <path d="M942 745 H995" fill="none" stroke="#598b95" stroke-width="3" marker-end="url(#arrow-small)"/>
+  <text x="1015" y="753" class="callout">Old hint hides; new result follows</text>
+
+  <rect x="72" y="811" width="1456" height="56" rx="14" fill="#edf2f4"/>
+  <text x="102" y="847" class="manual"><tspan font-weight="700">Existing manual path:</tspan> Analyse for TC uses the same detection and Preview UI; it bypasses background scheduling and cache.</text>
+  <text x="1528" y="889" class="footer" text-anchor="end">CS6510 · Final project delivery</text>
+</svg>

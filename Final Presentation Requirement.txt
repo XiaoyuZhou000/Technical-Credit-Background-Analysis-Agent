@@ -1,0 +1,16 @@
+Final Presentations/Assessment 
+
+Recommended structure for the talk is:
+
+What you did (5 points)
+What is the problem you are addressing from a targeted user/R&D perspective? Basically the value proposition.
+What specific capabilities have have you created that will have value for targeted users? 
+Give a comprehensive demonstration of what you have built to highlight each capability
+What additional features can be built by followup projects that will add more or improve user capabilities
+Technical audience (5 points)
+System architecture walkthru
+Deep dive into each major component
+Testing approach
+Team reflection - what went well? What was difficult?
+Describe artefacts that you have delivered that can be exploited by new teams
+Submit slides to Canvas as pdf . You will present these in the final class of the semester
